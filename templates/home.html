@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Harmonic — Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Ouça, envie e descubra músicas no Harmonic." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body id="page-home">
+
+  <!-- Fundo decorativo -->
+  <div class="hm-bg" aria-hidden="true">
+    <div class="hm-blob hm-blob--tl"></div>
+    <div class="hm-blob hm-blob--br"></div>
+    <div id="eq" class="hm-eq" aria-hidden="true"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="hm-header">
+    <div class="hm-logo">
+      <a href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='img/logoHarmonic.png') }}" alt="Logo Harmonic">
+      </a>
+    </div>
+
+    <div class="hm-search">
+      <input type="text" placeholder="Buscar músicas, artistas..." id="searchInput">
+    </div>
+
+    <div class="hm-user" id="userMenuToggle">
+      <span class="hm-user-name">Olá, {{ user_name }}</span>
+
+      <!-- MENU DO USUÁRIO -->
+      <div class="hm-user-menu" id="userMenu">
+        <a href="#">Perfil</a>
+        <a href="{{ url_for('logout') }}">Sair</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="hm-main">
+
+    <!-- DISCOVER -->
+    <section id="hm-discover">
+      <h2 class="hm-section-title">Descubra novas músicas</h2>
+
+      <div class="hm-carousel">
+        <button class="hm-scroll-btn left">‹</button>
+
+        <div class="hm-scroll-container">
+
+          <!-- CARDS COM IMAGENS DO SEU NOVO CÓDIGO -->
+          <div class="hm-music-card">
+            <img src="https://rocknbold.com/wp-content/uploads/2020/08/1000x1000bb.jpeg">
+            Música 1
+          </div>
+
+          <div class="hm-music-card">
+            <img src="https://cdn.jornaldaparaiba.com.br/wp-content/uploads/2024/03/Samba-Esquema-Novo.jpg?xid=1019537">
+            Música 2
+          </div>
+
+          <div class="hm-music-card">
+            <img src="https://s2-g1.glbimg.com/4BuJ9xhLE8LgfaLGrgHTZM2FHEs=/0x0:640x582/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2021/D/7/iFD109SneC1HszbW1Urg/kevinpassadoepresente.jpg">
+            Música 3
+          </div>
+
+          <div class="hm-music-card">
+            <img src="https://cdn-images.dzcdn.net/images/cover/5ccbc74854f9ffb551d36850ff725411/0x1900-000000-80-0-0.jpg">
+            Música 4
+          </div>
+
+          <div class="hm-music-card">
+            <img src="https://upload.wikimedia.org/wikipedia/pt/6/6d/Capa_de_M%C3%BAsicas_para_Churrasco%2C_Vol._1.jpg">
+            Música 5
+          </div>
+
+          <div class="hm-music-card">
+            <img src="https://djavan.com.br/content/uploads/2018/11/ao_vivo.jpg">
+            Música 6
+          </div>
+
+        </div>
+
+        <button class="hm-scroll-btn right">›</button>
+      </div>
+    </section>
+
+    <!-- ARTISTA -->
+    {% if user_role == 'artist' or user_role == 'admin' %}
+    <section id="hm-artist-panel">
+      <h2 class="hm-section-title">Suas músicas</h2>
+
+      <a href="{{ url_for('crud_msc') }}" class="hm-btn hm-btn--primary">
+        Enviar nova música
+      </a>
+
+      <div id="artistTracks" class="hm-artist-tracks">
+        <p>Nenhuma música enviada ainda.</p>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ADMIN -->
+    {% if user_role == 'admin' %}
+    <section id="hm-admin-panel">
+      <h2 class="hm-section-title">Painel Administrativo</h2>
+      <div class="hm-admin-options">
+        <a class="hm-btn hm-btn--outline" href="#">Ver usuários</a>
+        <a class="hm-btn hm-btn--outline" href="#">Ver uploads</a>
+        <a class="hm-btn hm-btn--outline" href="#">Estatísticas</a>
+      </div>
+    </section>
+    {% endif %}
+
+  </main>
+
+  <footer class="hm-foot">
+    <small>© <span id="year"></span> Harmonic. Todos os direitos reservados.</small>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
